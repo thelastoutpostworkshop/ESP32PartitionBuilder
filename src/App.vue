@@ -1,22 +1,40 @@
 <template>
   <v-app data-testid="app-shell">
-    <v-app-bar :title="'ESP32 Partition Builder v' + APP_VERSION">
-      <div class="text-caption">
-        Tutorial
-      </div>
-      <v-btn @click="goToYoutube" color="yellow" icon="mdi-open-in-new" variant="text"></v-btn>
-      <v-btn color="yellow" @click="goToBuyMeACoffee">
-        ☕ Buymeacoffee
-        <v-tooltip activator="parent" location="top">Please support this project!</v-tooltip>
-      </v-btn>
-      <v-btn color="yellow" prepend-icon="mdi-credit-card-outline" @click="goToPayPal">
-        Donate via PayPal
-        <v-tooltip activator="parent" location="top">Donate to support this project!</v-tooltip>
-      </v-btn>
-      <v-btn @click="goToRepository" prepend-icon="mdi-help-box">
-        Get Help
-        <v-tooltip activator="parent" location="top">Help & Issues</v-tooltip>
-      </v-btn>
+    <v-app-bar data-testid="app-bar">
+      <template #title>
+        <div :class="{ 'text-body-medium text-wrap': xs }">ESP32 Partition Builder v{{ APP_VERSION }}</div>
+      </template>
+      <template v-if="smAndDown">
+        <v-btn
+          v-for="link in resourceLinks"
+          :key="link.href"
+          :href="link.href"
+          :icon="link.icon"
+          :aria-label="link.title"
+          :title="link.title"
+          target="_blank"
+          rel="noopener"
+          color="yellow"
+        />
+      </template>
+      <template v-else>
+        <div class="text-caption">
+          Tutorial
+        </div>
+        <v-btn @click="goToYoutube" color="yellow" icon="mdi-open-in-new" variant="text"></v-btn>
+        <v-btn color="yellow" @click="goToBuyMeACoffee">
+          ☕ Buymeacoffee
+          <v-tooltip activator="parent" location="top">Please support this project!</v-tooltip>
+        </v-btn>
+        <v-btn color="yellow" prepend-icon="mdi-credit-card-outline" @click="goToPayPal">
+          Donate via PayPal
+          <v-tooltip activator="parent" location="top">Donate to support this project!</v-tooltip>
+        </v-btn>
+        <v-btn @click="goToRepository" prepend-icon="mdi-help-box">
+          Get Help
+          <v-tooltip activator="parent" location="top">Help & Issues</v-tooltip>
+        </v-btn>
+      </template>
       <template v-slot:extension>
         <v-container v-if="activePage === 'partitionBuilder'" fluid class="mb-1 ml-1">
           <partition-visualizer></partition-visualizer>
@@ -26,7 +44,7 @@
     <v-navigation-drawer permanent data-testid="sidebar" class="app-sidebar">
       <div class="app-sidebar__content">
         <v-list density="compact" nav>
-          <v-list-subheader class="app-sidebar__section-label">Sections</v-list-subheader>
+          <v-list-subheader v-if="!xs" class="app-sidebar__section-label">Sections</v-list-subheader>
           <v-list-item
             data-testid="partition-builder-nav"
             prepend-icon="mdi-table-cog"
@@ -219,6 +237,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, inject, type Ref } from 'vue';
+import { useDisplay } from 'vuetify';
 import PartitionEditor from './components/PartitionEditor.vue';
 import MakerToolsPage from './components/MakerToolsPage.vue';
 import PartitionVisualizer from './components/PartitionVisualizer.vue';
@@ -238,6 +257,7 @@ import {
 import { esp32Partitions } from '@/defaultPartitions';
 
 const store = partitionStore();
+const { xs, smAndDown } = useDisplay();
 const asymmetricOtaSlots = computed({
   get: () => store.partitionTables.allowsUnequalOtaSlots() || store.partitionTables.hasUnequalOtaSlots(),
   set: (allow: boolean) => store.partitionTables.setAllowUnequalOtaSlots(allow)

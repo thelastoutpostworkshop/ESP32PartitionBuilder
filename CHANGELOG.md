@@ -1,8 +1,12 @@
 # Changelog
 
 ## 1.2.10
+### Fixed Issues
+- Fixed clipped toolbar links on phones and tablets by using icons with accessible labels. Removed the redundant Sections heading on phones to make room for Maker Tools.
+
 ### Internal runtime
 - Updated `cross-spawn` to 7.1.2 to fix Windows command and argument injection vulnerabilities in the test runner.
+- Refreshed the visual test snapshots and added checks for the mobile links and the Custom Partition menu item.
 
 ## 1.2.9
 ### Improvement

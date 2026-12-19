@@ -11,6 +11,7 @@ test('add partition menu matches baseline', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('add-partition-button').click()
   await expect(page.getByTestId('add-partition-menu')).toBeVisible()
+  await expect(page.getByTestId('add-custom-partition')).toBeInViewport({ ratio: 1 })
 
   await expect(page).toHaveScreenshot('add-partition-menu.png', { fullPage: true })
 })
@@ -31,6 +32,11 @@ test('mobile layout matches baseline', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   await expect(page.getByTestId('app-shell')).toBeVisible()
+  const toolbar = page.getByTestId('app-bar')
+  for (const name of ['Tutorial', 'Buy Me a Coffee', 'Donate via PayPal', 'Get Help']) {
+    await expect(toolbar.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 })
+  }
+  await expect(page.getByTestId('maker-tools-nav')).toBeInViewport({ ratio: 1 })
 
   await expect(page).toHaveScreenshot('mobile-default.png', { fullPage: true })
 })
