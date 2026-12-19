@@ -36,6 +36,12 @@ npm run build
 
 The GitHub Pages production build uses the repository base path configured in `vite.config.ts`.
 
+## Production deployment
+
+Pushing a `v*` tag runs `pages-prod.yml`. It publishes `dist/` directly to GitHub Pages and then creates the GitHub release from the matching changelog entry.
+
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. If the `github-pages` environment restricts deployments, allow the **tag** pattern `v*` under **Settings → Environments → github-pages**.
+
 ## Tests
 
 Run the full validation suite before opening a pull request:

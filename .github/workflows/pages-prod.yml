@@ -9,19 +9,18 @@ concurrency:
   group: pages-prod
   cancel-in-progress: false
 
-permissions:
-  contents: write
-
 jobs:
-  deploy-prod:
-    name: Build & deploy production (tag)
+  build:
+    name: Build Pages site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
         with:
-          fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -35,20 +34,42 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Safety check
       - name: Assert build output exists
         run: test -f dist/index.html
 
-      # Deploy dist/ to gh-pages root
-      - name: Deploy to gh-pages (production)
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./dist
-          keep_files: true
-          enable_jekyll: false
-          commit_message: "Deploy production ${{ github.ref_name }}"
+          path: ./dist
+
+  deploy-prod:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  release:
+    name: Create GitHub release
+    needs: deploy-prod
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout tagged changelog
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Extract changelog for release
         shell: bash
