@@ -17,22 +17,22 @@
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
-    "@vue/devtools-api": "^8.1.5",
-    "pinia": "^4.0.2",
-    "vue": "^3.4.21",
-    "vue-router": "^5.1.0",
-    "vuetify": "^4.1.2"
+    "@vue/devtools-api": "^8.2.1",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "vuetify": "^4.4.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
-    "@tsconfig/node20": "^20.1.4",
-    "@types/node": "^26.0.0",
-    "@vitejs/plugin-vue": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@tsconfig/node20": "^20.1.11",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/tsconfig": "^0.9.1",
     "npm-run-all2": "^9.1.0",
     "typescript": "^6.0.3",
-    "vite": "^8.1.0",
-    "vitest": "^5.1.1",
-    "vue-tsc": "^3.0.7"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.3"
   }
 }

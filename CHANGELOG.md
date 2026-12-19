@@ -6,6 +6,7 @@
 
 ### Internal runtime
 - Updated `cross-spawn` to 7.1.2 to fix Windows command and argument injection vulnerabilities in the test runner.
+- Updated Vue to 3.5.48, Vuetify to 4.4.1, Vite to 8.4.4, and Playwright to 1.66.1 alongside other dependency updates. TypeScript remains at 6.0.3.
 - Refreshed the visual test snapshots and added checks for the mobile links and the Custom Partition menu item.
 
 ## 1.2.9
