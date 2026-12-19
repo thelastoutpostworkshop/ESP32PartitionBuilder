@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.10
+### Internal runtime
+- Updated `cross-spawn` to 7.1.2 to fix Windows command and argument injection vulnerabilities in the test runner.
+
 ## 1.2.9
 ### Improvement
 - Added ESPImageServer to Maker Tools with a preview, source repository, and video tutorial.
