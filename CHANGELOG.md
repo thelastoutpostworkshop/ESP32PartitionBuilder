@@ -1,8 +1,11 @@
 # Changelog
 
 ## 1.2.10
+### Improvement
+- Open [Maker Tools](https://thelastoutpostworkshop.github.io/makertools/) in a new tab from Resources so the current partition layout stays open.
+
 ### Fixed Issues
-- Fixed clipped toolbar links on phones and tablets by using icons with accessible labels. Removed the redundant Sections heading on phones to make room for Maker Tools.
+- Fixed clipped toolbar links on phones and tablets by using icons with accessible labels.
 
 ### Internal runtime
 - Switched GitHub Pages to direct artifact deployments to avoid the Node.js 20 warning from the automatic branch build.

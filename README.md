@@ -24,7 +24,7 @@ The web application is available here: [ESP32 Partition Builder](https://thelast
 - Check OTA support and NVS requirements.
 - Optionally create unequal OTA slots for staging-firmware workflows.
 - View target chip flashing hints for common ESP32-family chips.
-- Open related Maker Tools from the Resources section.
+- Open [Maker Tools](https://thelastoutpostworkshop.github.io/makertools/) in a new tab from the Resources section.
 
 ## Quick Workflow
 

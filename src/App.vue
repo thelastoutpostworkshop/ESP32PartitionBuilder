@@ -36,26 +36,14 @@
         </v-btn>
       </template>
       <template v-slot:extension>
-        <v-container v-if="activePage === 'partitionBuilder'" fluid class="mb-1 ml-1">
+        <v-container fluid class="mb-1 ml-1">
           <partition-visualizer></partition-visualizer>
         </v-container>
       </template>
     </v-app-bar>
     <v-navigation-drawer permanent data-testid="sidebar" class="app-sidebar">
       <div class="app-sidebar__content">
-        <v-list density="compact" nav>
-          <v-list-subheader v-if="!xs" class="app-sidebar__section-label">Sections</v-list-subheader>
-          <v-list-item
-            data-testid="partition-builder-nav"
-            prepend-icon="mdi-table-cog"
-            :active="activePage === 'partitionBuilder'"
-            rounded="lg"
-            @click="activePage = 'partitionBuilder'"
-          >
-            <v-list-item-title>Partition Builder</v-list-item-title>
-          </v-list-item>
-        </v-list>
-        <div v-show="activePage === 'partitionBuilder'" class="app-sidebar__controls">
+        <div class="app-sidebar__controls">
           <div :class="availableMemoryColor()" data-testid="available-memory">
             <div>Available Flash Memory:</div>
             <div>{{ store.partitionTables.getUnallocatedMemory() }} bytes ({{
@@ -161,10 +149,11 @@
             </v-list-item>
             <v-list-item
               data-testid="maker-tools-nav"
+              href="https://thelastoutpostworkshop.github.io/makertools/"
               prepend-icon="mdi-tools"
-              :active="activePage === 'makerTools'"
+              target="_blank"
+              rel="noopener"
               rounded="lg"
-              @click="activePage = 'makerTools'"
             >
               <v-list-item-title>Maker Tools</v-list-item-title>
             </v-list-item>
@@ -173,11 +162,7 @@
       </div>
     </v-navigation-drawer>
     <v-main class="d-flex align-top">
-      <partition-editor
-        v-if="activePage === 'partitionBuilder'"
-        @partitions-cleared="resetSelectedPartitionSet"
-      ></partition-editor>
-      <maker-tools-page v-else></maker-tools-page>
+      <partition-editor @partitions-cleared="resetSelectedPartitionSet"></partition-editor>
     </v-main>
     <v-snackbar v-model="showUrlNotification" location="top" data-testid="url-notification">
       {{ urlNotificationText }}
@@ -239,7 +224,6 @@
 import { computed, ref, watch, inject, type Ref } from 'vue';
 import { useDisplay } from 'vuetify';
 import PartitionEditor from './components/PartitionEditor.vue';
-import MakerToolsPage from './components/MakerToolsPage.vue';
 import PartitionVisualizer from './components/PartitionVisualizer.vue';
 import { partitionStore } from '@/store';
 import { CHIP_TARGETS } from '@/chipTargets';
@@ -266,7 +250,6 @@ const urlPartitionMessage = inject<Ref<string | null> | null>('urlPartitionMessa
 const urlNotificationText = ref('');
 const showUrlNotification = ref(false);
 const showFlashingHintsDialog = ref(false);
-const activePage = ref<'partitionBuilder' | 'makerTools'>('partitionBuilder');
 
 if (urlPartitionMessage) {
   watch(

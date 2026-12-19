@@ -35,44 +35,22 @@ test('updates flashing hints when selecting a target chip', async ({ page }) => 
   await expect(page.getByTestId('flashing-command')).toContainText('0x10000 app.bin')
 })
 
-test('opens the Maker Tools page from the sidebar', async ({ page }) => {
+test('opens Maker Tools in a new tab without changing the partition layout', async ({ page, context }) => {
+  const url = 'https://thelastoutpostworkshop.github.io/makertools/'
+  await context.route(url, route => route.fulfill({ contentType: 'text/html', body: '<title>Maker Tools</title>' }))
   await page.goto('/')
+  await openSelect(page, 'built-in-partitions-select', 'OTA With Spiffs')
+  await expect(page.getByTestId('partition-card')).toHaveCount(6)
 
-  await page.getByTestId('maker-tools-nav').click()
+  const link = page.getByTestId('resources-section').getByRole('link', { name: 'Maker Tools' })
+  await expect(link).toHaveAttribute('href', url)
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', /\bnoopener\b/)
 
-  await expect(page.getByTestId('maker-tools-page')).toBeVisible()
-  await expect(page.getByTestId('maker-tool-card')).toHaveCount(8)
-  const imageServerCard = page.getByTestId('maker-tool-card').filter({
-    has: page.getByRole('heading', { name: 'ESPImageServer', exact: true })
-  })
-  await expect(imageServerCard).toBeVisible()
-  await expect(imageServerCard.getByRole('link', { name: 'thelastoutpostworkshop/ESPImageServer' })).toHaveAttribute(
-    'href',
-    'https://github.com/thelastoutpostworkshop/ESPImageServer'
-  )
-  await expect(imageServerCard.getByRole('link', { name: 'Watch tutorial' })).toHaveAttribute(
-    'href',
-    'https://youtu.be/4_eT38NmxBw'
-  )
-  const imageServerThumbnail = imageServerCard.getByRole('img', { name: 'ESPImageServer thumbnail' })
-  await expect.poll(() => imageServerThumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
-  await expect(page.getByRole('heading', { name: 'ESP Pinout Explorer' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'thelastoutpostworkshop/esp-pinout-explorer' })).toHaveAttribute(
-    'href',
-    'https://github.com/thelastoutpostworkshop/esp-pinout-explorer'
-  )
-  await expect(page.getByRole('link', { name: 'thelastoutpostworkshop/ESPVault' })).toHaveAttribute(
-    'href',
-    'https://github.com/thelastoutpostworkshop/ESPVault'
-  )
-  await expect(page.getByRole('link', { name: 'thelastoutpostworkshop/ESPConnect' })).toHaveAttribute(
-    'href',
-    'https://github.com/thelastoutpostworkshop/ESPConnect'
-  )
-
-  await page.getByTestId('partition-builder-nav').click()
-  await expect(page.getByTestId('download-csv-button')).toBeVisible()
-  await expect(page.getByTestId('download-csv-button')).toBeDisabled()
+  const popup = page.waitForEvent('popup')
+  await link.click()
+  await expect(await popup).toHaveURL(url)
+  await expect(page.getByTestId('partition-card')).toHaveCount(6)
 })
 
 test('loads a built-in partition set and updates flash size', async ({ page }) => {
